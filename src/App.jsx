@@ -54,9 +54,8 @@ export default function App() {
       <div className="mx-auto max-w-[1280px] px-6 py-5">
         {/* Top Floating Pill Navigation Bar (Tanpa icon search & icon notifikasi) */}
         <header className="flex flex-wrap items-center justify-between gap-4 pb-8">
-          {/* Left: Gradient Orb Logo + Brand Opinion */}
-          <div className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-[#5B3CC4] via-[#8B6FFF] to-[#E4E4E7] shadow-[0_0_20px_rgba(124,92,252,0.45)]" />
+          {/* Left: Brand Opinion */}
+          <div className="flex items-center">
             <span className="font-display text-sm font-semibold tracking-tight text-white">
               Brand Opinion
             </span>

@@ -41,8 +41,7 @@ export default function LoginView({ onLogin }) {
       <div className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/[0.08] bg-[#121218] lg:grid-cols-12 shadow-2xl">
         {/* Left Hero Panel (English, no badge, no Obsidian UI text) */}
         <div className="lg:col-span-6 flex flex-col justify-between bg-gradient-to-br from-[#19162B] via-[#121218] to-[#0D0D12] p-8 border-b lg:border-b-0 lg:border-r border-white/[0.07]">
-          <div className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-full bg-gradient-to-tr from-[#5B3CC4] via-[#8B6FFF] to-[#E4E4E7] shadow-[0_0_20px_rgba(124,92,252,0.5)]" />
+          <div className="flex items-center">
             <span className="font-display text-sm font-semibold tracking-tight text-white">
               Brand Opinion
             </span>
