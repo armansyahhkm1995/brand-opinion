@@ -294,13 +294,9 @@ export const INITIAL_ISSUES = [
     alertStatus: 'Triggered',
     posts7d: 4280,
     negativePct: 64,
-    booleanQuery: '("QRIS" OR "qris nusapay") AND ("gagal" OR "pending" OR "kepotong") NOT "giveaway"',
-    keywords: [
-      { id: 'k1', text: 'QRIS gagal', active: true },
-      { id: 'k2', text: 'saldo kepotong', active: true },
-      { id: 'k3', text: 'qris pending', active: true },
-      { id: 'k4', text: 'server down', active: false },
-    ],
+    mustContain: ['QRIS', 'NusaPay'],
+    orContain: ['gagal', 'pending', 'kepotong'],
+    excludeContain: ['giveaway', 'promo'],
   },
   {
     id: 'iss-2',
@@ -312,11 +308,9 @@ export const INITIAL_ISSUES = [
     alertStatus: 'Normal',
     posts7d: 3640,
     negativePct: 8,
-    booleanQuery: '"cashback" AND ("nusapay" OR "payday") NOT "penipuan"',
-    keywords: [
-      { id: 'k5', text: 'cashback 50%', active: true },
-      { id: 'k6', text: 'promo payday', active: true },
-    ],
+    mustContain: ['cashback', 'NusaPay'],
+    orContain: ['payday', 'poin', 'diskon'],
+    excludeContain: ['penipuan', 'hoax'],
   },
   {
     id: 'iss-3',
@@ -328,12 +322,9 @@ export const INITIAL_ISSUES = [
     alertStatus: 'Normal',
     posts7d: 2190,
     negativePct: 18,
-    booleanQuery: '("v4.2" OR "update aplikasi") AND "nusapay"',
-    keywords: [
-      { id: 'k7', text: 'update v4.2', active: true },
-      { id: 'k8', text: 'lemot', active: true },
-      { id: 'k9', text: 'dark mode', active: true },
-    ],
+    mustContain: ['NusaPay'],
+    orContain: ['v4.2', 'update', 'dark mode', 'lemot'],
+    excludeContain: ['lowongan'],
   },
   {
     id: 'iss-4',
@@ -345,11 +336,9 @@ export const INITIAL_ISSUES = [
     alertStatus: 'Normal',
     posts7d: 1450,
     negativePct: 40,
-    booleanQuery: '("cs" OR "customer service" OR "live chat") AND "nusapay"',
-    keywords: [
-      { id: 'k10', text: 'cs lambat', active: true },
-      { id: 'k11', text: 'refund pending', active: true },
-    ],
+    mustContain: ['NusaPay'],
+    orContain: ['cs', 'live chat', 'refund', 'balas'],
+    excludeContain: ['bot'],
   },
 ];
 
