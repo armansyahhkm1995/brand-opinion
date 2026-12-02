@@ -4,6 +4,7 @@ import LoginView from './components/LoginView';
 import DashboardView from './components/DashboardView';
 import TopicsView from './components/TopicsView';
 import ResultsView from './components/ResultsView';
+import DataStatusView from './components/DataStatusView';
 import ReportsView from './components/ReportsView';
 import AdminOpsView from './components/AdminOpsView';
 import StyleGuideView from './components/StyleGuideView';
@@ -18,6 +19,7 @@ export default function App() {
     { id: 'dashboard', label: 'Dashboard', show: true },
     { id: 'topics', label: 'Topik Pantauan', show: role === 'Admin' || role === 'Analyst' },
     { id: 'results', label: 'Hasil Pantauan', show: true },
+    { id: 'data-status', label: 'Status Penarikan Data', show: role === 'Admin' },
     { id: 'reports', label: 'Laporan', show: true },
     { id: 'ops', label: 'Operations', show: true },
     { id: 'style-guide', label: 'Style Guide', show: true },
@@ -90,6 +92,9 @@ export default function App() {
                 if (e.target.value === 'Executive' && activeTab === 'topics') {
                   setActiveTab('dashboard');
                 }
+                if (e.target.value !== 'Admin' && activeTab === 'data-status') {
+                  setActiveTab('dashboard');
+                }
               }}
               className="rounded-full border border-white/[0.08] bg-[#14141B] px-3 py-1.5 text-[11px] font-medium text-zinc-300 outline-none hover:border-white/20 cursor-pointer"
             >
@@ -132,6 +137,7 @@ export default function App() {
           )}
           {activeTab === 'topics' && <TopicsView role={role} />}
           {activeTab === 'results' && <ResultsView role={role} />}
+          {activeTab === 'data-status' && role === 'Admin' && <DataStatusView />}
           {activeTab === 'reports' && <ReportsView role={role} />}
           {activeTab === 'ops' && <AdminOpsView role={role} />}
           {activeTab === 'style-guide' && <StyleGuideView />}
