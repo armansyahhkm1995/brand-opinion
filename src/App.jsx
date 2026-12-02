@@ -5,7 +5,6 @@ import DashboardView from './components/DashboardView';
 import TopicsView from './components/TopicsView';
 import ResultsView from './components/ResultsView';
 import AdminOpsView from './components/AdminOpsView';
-import StyleGuideView from './components/StyleGuideView';
 import { AUDIT_LOGS } from './data/mockData';
 
 export default function App() {
@@ -36,7 +35,6 @@ export default function App() {
     { id: 'topics', label: 'Topik Pantauan', show: role === 'Admin' || role === 'Analyst' },
     { id: 'results', label: 'Hasil Pantauan', show: true },
     { id: 'ops', label: 'Operations', show: role === 'Admin' },
-    { id: 'style-guide', label: 'Style Guide', show: true },
   ].filter((t) => t.show);
 
   if (!loggedIn) {
@@ -125,7 +123,6 @@ export default function App() {
           {activeTab === 'ops' && role === 'Admin' && (
             <AdminOpsView auditLogs={auditLogs} onLogActivity={logActivity} />
           )}
-          {activeTab === 'style-guide' && <StyleGuideView />}
         </main>
       </div>
     </div>
