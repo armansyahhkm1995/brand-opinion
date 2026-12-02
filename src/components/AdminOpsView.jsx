@@ -17,35 +17,29 @@ export default function AdminOpsView({ auditLogs, onLogActivity }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl font-medium tracking-tight text-white">
-            Operations <span className="text-zinc-500">&amp; Governance</span>
-          </h1>
-          <p className="mt-1 text-xs text-zinc-400">
-            Status penarikan data crawler, manajemen pengguna, serta riwayat aktivitas &amp; audit log.
-          </p>
-        </div>
-
-        {/* Sub-tab Pill Bar (Tanpa Notifikasi & Alert) */}
-        <div className="flex flex-wrap gap-1 rounded-full border border-white/[0.07] bg-[#121218] p-1">
-          {TABS.map((t) => {
-            const Icon = t.icon;
-            const active = subTab === t.id;
-            return (
-              <button
-                key={t.id}
-                onClick={() => setSubTab(t.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition cursor-pointer ${
-                  active ? 'bg-white text-[#09090D] font-semibold' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
+      {/* Sub-tab Underline Bar (Visually distinct from Top Main Pill Nav) */}
+      <div className="flex flex-wrap items-center gap-1 border-b border-white/[0.08]">
+        {TABS.map((t) => {
+          const Icon = t.icon;
+          const active = subTab === t.id;
+          return (
+            <button
+              key={t.id}
+              onClick={() => setSubTab(t.id)}
+              className={`relative inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium transition cursor-pointer ${
+                active
+                  ? 'text-[#C4B5FD]'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#7C5CFC]' : 'text-zinc-500'}`} />
+              <span>{t.label}</span>
+              {active && (
+                <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-[#7C5CFC]" />
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {subTab === 'data-status' && <DataStatusView onLogActivity={onLogActivity} />}

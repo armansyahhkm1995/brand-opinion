@@ -82,32 +82,20 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right: Role Switcher + Logout only */}
-          <div className="flex items-center gap-2">
-            <select
-              aria-label="Switch demo role"
-              value={role}
-              onChange={(e) => {
-                const nextRole = e.target.value;
-                setRole(nextRole);
-                if (nextRole === 'Executive' && activeTab === 'topics') {
-                  setActiveTab('dashboard');
-                }
-                if (nextRole !== 'Admin' && activeTab === 'ops') {
-                  setActiveTab('dashboard');
-                }
-              }}
-              className="rounded-full border border-white/[0.08] bg-[#14141B] px-3 py-1.5 text-[11px] font-medium text-zinc-300 outline-none hover:border-white/20 cursor-pointer"
-            >
-              <option value="Admin">Role: Admin</option>
-              <option value="Analyst">Role: Analyst</option>
-              <option value="Executive">Role: Executive</option>
-            </select>
+          {/* Right: Active User Badge + Logout */}
+          <div className="flex items-center gap-2.5">
+            <div className="hidden sm:flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#14141B] px-3 py-1.5 text-[11px]">
+              <span className="h-2 w-2 rounded-full bg-[#B4F056]" />
+              <span className="font-medium text-white">
+                {role === 'Admin' ? 'Arman Hakim' : role === 'Analyst' ? 'Nadia Safira' : 'Budi Pratama'}
+              </span>
+              <span className="text-zinc-500">· {role}</span>
+            </div>
 
             <button
               onClick={() => setLoggedIn(false)}
-              title="Keluar (Lihat Halaman Login)"
-              aria-label="Keluar"
+              title="Sign out"
+              aria-label="Sign out"
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] bg-[#14141B] text-zinc-400 hover:text-rose-400 hover:border-rose-400/30 transition cursor-pointer"
             >
               <LogOut className="h-4 w-4" />
