@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Users, Shield, RefreshCw } from 'lucide-react';
+import { Users, Shield, RefreshCw, Bot } from 'lucide-react';
 import DataStatusView from './DataStatusView';
 import UsersView from './UsersView';
 import AuditLogView from './AuditLogView';
+import CrawlerView from './CrawlerView';
 
 export default function AdminOpsView({ auditLogs, onLogActivity }) {
   const [subTab, setSubTab] = useState('data-status');
@@ -11,6 +12,7 @@ export default function AdminOpsView({ auditLogs, onLogActivity }) {
     { id: 'data-status', label: 'Status Penarikan Data', icon: RefreshCw },
     { id: 'users', label: 'Manajemen Pengguna', icon: Users },
     { id: 'audit', label: 'Aktivitas & Audit Log', icon: Shield },
+    { id: 'crawlers', label: 'Manajemen Crawler', icon: Bot },
   ];
 
   return (
@@ -49,6 +51,7 @@ export default function AdminOpsView({ auditLogs, onLogActivity }) {
       {subTab === 'data-status' && <DataStatusView onLogActivity={onLogActivity} />}
       {subTab === 'users' && <UsersView onLogActivity={onLogActivity} />}
       {subTab === 'audit' && <AuditLogView logs={auditLogs} />}
+      {subTab === 'crawlers' && <CrawlerView onLogActivity={onLogActivity} />}
     </div>
   );
 }

@@ -4,7 +4,6 @@ import LoginView from './components/LoginView';
 import DashboardView from './components/DashboardView';
 import TopicsView from './components/TopicsView';
 import ResultsView from './components/ResultsView';
-import ReportsView from './components/ReportsView';
 import AdminOpsView from './components/AdminOpsView';
 import StyleGuideView from './components/StyleGuideView';
 import { AUDIT_LOGS } from './data/mockData';
@@ -36,7 +35,6 @@ export default function App() {
     { id: 'dashboard', label: 'Dashboard', show: true },
     { id: 'topics', label: 'Topik Pantauan', show: role === 'Admin' || role === 'Analyst' },
     { id: 'results', label: 'Hasil Pantauan', show: true },
-    { id: 'reports', label: 'Laporan', show: true },
     { id: 'ops', label: 'Operations', show: role === 'Admin' },
     { id: 'style-guide', label: 'Style Guide', show: true },
   ].filter((t) => t.show);
@@ -124,7 +122,6 @@ export default function App() {
           {activeTab === 'dashboard' && <DashboardView onLogActivity={logActivity} />}
           {activeTab === 'topics' && <TopicsView role={role} onLogActivity={logActivity} />}
           {activeTab === 'results' && <ResultsView role={role} onLogActivity={logActivity} />}
-          {activeTab === 'reports' && <ReportsView role={role} onLogActivity={logActivity} />}
           {activeTab === 'ops' && role === 'Admin' && (
             <AdminOpsView auditLogs={auditLogs} onLogActivity={logActivity} />
           )}
