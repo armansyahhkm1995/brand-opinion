@@ -6,23 +6,14 @@ import {
   RefreshCw,
   CheckCircle2,
   AlertTriangle,
-  UserPlus,
 } from 'lucide-react';
-import { AUDIT_LOGS, INITIAL_USERS, ALERT_RULES } from '../data/mockData';
+import { AUDIT_LOGS, ALERT_RULES } from '../data/mockData';
 import DataStatusView from './DataStatusView';
+import UsersView from './UsersView';
 
 export default function AdminOpsView({ role }) {
   const isAdmin = role === 'Admin';
   const [subTab, setSubTab] = useState(isAdmin ? 'data-status' : 'alerts');
-  const [users, setUsers] = useState(INITIAL_USERS);
-
-  const toggleUserStatus = (id) => {
-    setUsers((prev) =>
-      prev.map((u) =>
-        u.id === id ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' } : u
-      )
-    );
-  };
 
   const TABS = [
     { id: 'data-status', label: 'Status Penarikan Data', icon: RefreshCw, show: isAdmin },
@@ -104,42 +95,7 @@ export default function AdminOpsView({ role }) {
       )}
 
       {/* 3. Manajemen Pengguna */}
-      {subTab === 'users' && isAdmin && (
-        <div className="rounded-2xl border border-white/[0.07] bg-[#121218] p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-white">Pengguna &amp; Hak Akses Isu</span>
-            <button className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#09090D] cursor-pointer">
-              <UserPlus className="h-3.5 w-3.5" /> Tambah Pengguna
-            </button>
-          </div>
-          <div className="divide-y divide-white/[0.06] text-xs">
-            {users.map((u) => (
-              <div key={u.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                <div>
-                  <div className="font-medium text-white">{u.name}</div>
-                  <div className="text-[11px] text-zinc-500">{u.email}</div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="rounded-full border border-white/10 bg-[#1A1A23] px-2.5 py-0.5 text-[11px] text-zinc-200">
-                    {u.role}
-                  </span>
-                  <span className="text-[11px] text-zinc-400">{u.access}</span>
-                  <button
-                    onClick={() => toggleUserStatus(u.id)}
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium cursor-pointer ${
-                      u.status === 'Active'
-                        ? 'bg-[#B4F056]/15 text-[#B4F056]'
-                        : 'bg-zinc-800 text-zinc-400'
-                    }`}
-                  >
-                    {u.status}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      {subTab === 'users' && isAdmin && <UsersView />}
 
       {/* 4. Aktivitas Pengguna / Audit Log */}
       {subTab === 'audit' && isAdmin && (
