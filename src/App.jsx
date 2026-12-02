@@ -19,7 +19,7 @@ export default function App() {
     setAuditLogs((prev) => [
       {
         id: `al-${Date.now()}`,
-        time: 'Baru saja (02 Des 2026)',
+        time: 'Just now (02 Dec 2026)',
         user: userName,
         role,
         category,
@@ -32,8 +32,8 @@ export default function App() {
 
   const navTabs = [
     { id: 'dashboard', label: 'Dashboard', show: true },
-    { id: 'topics', label: 'Topik Pantauan', show: role === 'Admin' || role === 'Analyst' },
-    { id: 'results', label: 'Hasil Pantauan', show: true },
+    { id: 'topics', label: 'Monitored Topics', show: role === 'Admin' || role === 'Analyst' },
+    { id: 'results', label: 'Monitoring Results', show: true },
     { id: 'ops', label: 'Operations', show: role === 'Admin' },
   ].filter((t) => t.show);
 

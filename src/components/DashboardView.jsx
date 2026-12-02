@@ -19,16 +19,16 @@ const PLATFORM_TABS = [
 ];
 
 const DATE_OPTIONS = [
-  { id: '1d', label: 'Hari ini' },
-  { id: 'yesterday', label: 'Kemarin' },
-  { id: '7d', label: '7 hari terakhir' },
-  { id: '30d', label: '30 hari terakhir' },
+  { id: '1d', label: 'Today' },
+  { id: 'yesterday', label: 'Yesterday' },
+  { id: '7d', label: 'Last 7 days' },
+  { id: '30d', label: 'Last 30 days' },
 ];
 
 const SENTIMENT_STYLE = {
-  positive: { dot: 'bg-[#B4F056]', text: 'text-[#B4F056]', label: 'Positif' },
-  neutral: { dot: 'bg-[#8B5CF6]', text: 'text-[#C4B5FD]', label: 'Netral' },
-  negative: { dot: 'bg-[#F43F5E]', text: 'text-rose-400', label: 'Negatif' },
+  positive: { dot: 'bg-[#B4F056]', text: 'text-[#B4F056]', label: 'Positive' },
+  neutral: { dot: 'bg-[#8B5CF6]', text: 'text-[#C4B5FD]', label: 'Neutral' },
+  negative: { dot: 'bg-[#F43F5E]', text: 'text-rose-400', label: 'Negative' },
 };
 
 export default function DashboardView({ onLogActivity }) {
@@ -58,8 +58,8 @@ export default function DashboardView({ onLogActivity }) {
 
   const handleExportReport = () => {
     const scopeLabel = topicQuery.trim()
-      ? `Topik "${topicQuery.trim()}"`
-      : `Keseluruhan Dashboard (${platform})`;
+      ? `Topic "${topicQuery.trim()}"`
+      : `Full Dashboard (${platform})`;
 
     const reportPayload = {
       brand: 'Brand Opinion',
@@ -84,14 +84,14 @@ export default function DashboardView({ onLogActivity }) {
     a.click();
     URL.revokeObjectURL(url);
 
-    setExportToast(`Laporan ${scopeLabel} berhasil diunduh.`);
-    onLogActivity?.('Unduh', 'Unduh laporan', `Mengunduh laporan ${scopeLabel} dari Dashboard.`);
+    setExportToast(`Report for ${scopeLabel} downloaded successfully.`);
+    onLogActivity?.('Download', 'Download report', `Downloaded ${scopeLabel} report from Dashboard.`);
     setTimeout(() => setExportToast(null), 3500);
   };
 
   return (
     <div className="space-y-6 pb-8">
-      {/* Row 1: Hero Greeting + Controls Bar (Platform Tabs, Topic Search, Date Filter, Export CTA) */}
+      {/* Row 1: Hero Greeting + Controls Bar */}
       <div className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -100,19 +100,18 @@ export default function DashboardView({ onLogActivity }) {
               <span className="text-zinc-500">Arman</span>
             </h1>
             <p className="mt-1 text-xs text-zinc-400">
-              Ringkasan tanggapan publik terhadap brand &amp; topik pantauan di media sosial.
+              Summary of public conversations and sentiment across your monitored brand topics.
             </p>
           </div>
 
-          {/* Single Primary CTA: Export Laporan (Dashboard keseluruhan atau per topik) */}
           <button
             onClick={handleExportReport}
             className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 transition cursor-pointer shadow-sm"
           >
             <span>
               {topicQuery.trim()
-                ? `Export Laporan: "${topicQuery.trim()}"`
-                : 'Export Laporan Dashboard'}
+                ? `Export Report: "${topicQuery.trim()}"`
+                : 'Export Dashboard Report'}
             </span>
             <ArrowDownLeft className="h-3.5 w-3.5" />
           </button>
@@ -124,15 +123,14 @@ export default function DashboardView({ onLogActivity }) {
               <CheckCircle2 className="h-4 w-4" />
               {exportToast}
             </span>
-            <button onClick={() => setExportToast(null)} className="cursor-pointer">
+            <button onClick={() => setExportToast(null)} aria-label="Close notification" className="cursor-pointer">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
         )}
 
-        {/* Figma UX Toolbar: Platform Tabs (Threads, X/Twitter, Instagram) + Cari Topik + Filter Tanggal */}
+        {/* Toolbar: Platform Tabs + Topic Search + Date Filter */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#121218] p-2.5">
-          {/* Social Media Tabs */}
           <div className="flex flex-wrap items-center gap-1 rounded-full bg-[#09090D] p-1 border border-white/[0.05]">
             {PLATFORM_TABS.map((tab) => {
               const active = platform === tab.id;
@@ -167,20 +165,19 @@ export default function DashboardView({ onLogActivity }) {
             })}
           </div>
 
-          {/* Right Controls: Topic Search + Date Filter + Compare Toggle */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#09090D] px-3.5 py-1.5 text-xs">
               <Search className="h-3.5 w-3.5 text-zinc-500" />
               <input
                 value={topicQuery}
                 onChange={(e) => setTopicQuery(e.target.value)}
-                placeholder="Cari topik..."
+                placeholder="Search topic..."
                 className="w-40 bg-transparent text-white outline-none placeholder:text-zinc-500"
               />
               {topicQuery && (
                 <button
                   onClick={() => setTopicQuery('')}
-                  aria-label="Hapus pencarian topik"
+                  aria-label="Clear topic search"
                   className="text-zinc-500 hover:text-white cursor-pointer"
                 >
                   <X className="h-3 w-3" />
@@ -191,7 +188,7 @@ export default function DashboardView({ onLogActivity }) {
             <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#09090D] px-3 py-1.5 text-xs text-zinc-200">
               <Calendar className="h-3.5 w-3.5 text-zinc-500" />
               <select
-                aria-label="Filter tanggal"
+                aria-label="Date range filter"
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value)}
                 className="bg-transparent outline-none cursor-pointer"
@@ -217,16 +214,16 @@ export default function DashboardView({ onLogActivity }) {
                   comparePeriod ? 'bg-[#B4F056]' : 'bg-zinc-600'
                 }`}
               />
-              Bandingkan periode
+              Compare period
             </button>
           </div>
         </div>
       </div>
 
-      {/* Row 2: 4 KPI Strip (Open-Canvas / Minimalist Obsidian) */}
+      {/* Row 2: 4 KPI Strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-white/[0.07] bg-[#121218] p-4">
-          <div className="text-[11px] text-zinc-400">Total Unggahan</div>
+          <div className="text-[11px] text-zinc-400">Total Posts</div>
           <div className="mt-1.5 flex items-baseline gap-2">
             <span className="font-mono-num text-2xl font-semibold text-white">
               {data.kpis.totalPosts.toLocaleString()}
@@ -238,7 +235,7 @@ export default function DashboardView({ onLogActivity }) {
         </div>
 
         <div className="rounded-2xl border border-white/[0.07] bg-[#121218] p-4">
-          <div className="text-[11px] text-zinc-400">Akun Unik</div>
+          <div className="text-[11px] text-zinc-400">Unique Authors</div>
           <div className="mt-1.5 flex items-baseline gap-2">
             <span className="font-mono-num text-2xl font-semibold text-white">
               {data.kpis.uniqueAuthors.toLocaleString()}
@@ -250,7 +247,7 @@ export default function DashboardView({ onLogActivity }) {
         </div>
 
         <div className="rounded-2xl border border-white/[0.07] bg-[#121218] p-4">
-          <div className="text-[11px] text-zinc-400">Sentimen Negatif</div>
+          <div className="text-[11px] text-zinc-400">Negative Sentiment</div>
           <div className="mt-1.5 flex items-baseline gap-2">
             <span className="font-mono-num text-2xl font-semibold text-rose-400">
               {data.kpis.negativePct}%
@@ -262,7 +259,7 @@ export default function DashboardView({ onLogActivity }) {
         </div>
 
         <div className="rounded-2xl border border-white/[0.07] bg-[#121218] p-4">
-          <div className="text-[11px] text-zinc-400">Puncak Volume</div>
+          <div className="text-[11px] text-zinc-400">Peak Volume</div>
           <div className="mt-1.5">
             <div className="font-mono-num text-base font-semibold text-white">
               {data.kpis.peakVolume}
@@ -272,26 +269,25 @@ export default function DashboardView({ onLogActivity }) {
         </div>
       </div>
 
-      {/* Row 3: Bento Grid Part 1 — Tren Volume & Sentimen (7 cols) + Topik Teratas (5 cols) */}
+      {/* Row 3: Bento Grid Part 1 */}
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* 1. Tren Volume & Sentimen */}
         <div className="lg:col-span-7 rounded-2xl border border-white/[0.07] bg-[#121218] p-5 flex flex-col justify-between">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-white">Tren Volume &amp; Sentimen</h2>
+              <h2 className="text-sm font-semibold text-white">Volume &amp; Sentiment Trend</h2>
               <p className="text-[11px] text-zinc-500">
-                Perbandingan tren positif, netral, dan negatif harian di {platform}.
+                Daily positive, neutral, and negative breakdown on {platform}.
               </p>
             </div>
             <div className="flex items-center gap-3 text-[11px] text-zinc-400">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-xs bg-[#B4F056]" /> Positif
+                <span className="h-2 w-2 rounded-xs bg-[#B4F056]" /> Positive
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-xs bg-[#7C5CFC]" /> Netral
+                <span className="h-2 w-2 rounded-xs bg-[#7C5CFC]" /> Neutral
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-xs bg-[#F43F5E]" /> Negatif
+                <span className="h-2 w-2 rounded-xs bg-[#F43F5E]" /> Negative
               </span>
             </div>
           </div>
@@ -321,20 +317,20 @@ export default function DashboardView({ onLogActivity }) {
                       </div>
                       <div className="space-y-0.5 font-mono-num">
                         <div className="flex justify-between text-[#B4F056]">
-                          <span>Positif</span>
+                          <span>Positive</span>
                           <span>{d.pos}</span>
                         </div>
                         <div className="flex justify-between text-[#C4B5FD]">
-                          <span>Netral</span>
+                          <span>Neutral</span>
                           <span>{d.neu}</span>
                         </div>
                         <div className="flex justify-between text-rose-400">
-                          <span>Negatif</span>
+                          <span>Negative</span>
                           <span>{d.neg}</span>
                         </div>
                         {comparePeriod && (
                           <div className="border-t border-white/10 pt-1 mt-1 flex justify-between text-zinc-400">
-                            <span>vs lalu</span>
+                            <span>vs prev.</span>
                             <span>{delta >= 0 ? `+${delta}%` : `${delta}%`}</span>
                           </div>
                         )}
@@ -366,19 +362,18 @@ export default function DashboardView({ onLogActivity }) {
           </div>
         </div>
 
-        {/* 2. Topik Teratas (Bar Chart) */}
         <div className="lg:col-span-5 rounded-2xl border border-white/[0.07] bg-[#121218] p-5 flex flex-col justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-white">Topik Teratas</h2>
+            <h2 className="text-sm font-semibold text-white">Top Topics</h2>
             <p className="text-[11px] text-zinc-500">
-              Perbincangan publik paling hangat (klik untuk filter).
+              Most discussed topics (click to filter).
             </p>
           </div>
 
           <div className="mt-5 space-y-3.5">
             {filteredTopics.length === 0 ? (
               <div className="py-10 text-center text-xs text-zinc-500">
-                Tidak ada topik yang cocok dengan &quot;{topicQuery}&quot;
+                No topics matching &quot;{topicQuery}&quot;
               </div>
             ) : (
               filteredTopics.map((topic) => {
@@ -398,7 +393,7 @@ export default function DashboardView({ onLogActivity }) {
                         {topic.name}
                       </span>
                       <span className="font-mono-num text-zinc-400">
-                        {topic.count.toLocaleString()} post
+                        {topic.count.toLocaleString()} posts
                       </span>
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#1C1C26]">
@@ -415,13 +410,12 @@ export default function DashboardView({ onLogActivity }) {
         </div>
       </div>
 
-      {/* Row 4: Bento Grid Part 2 — Kata Kunci Teratas (4 cols) + Kata Kunci Populer (4 cols) + Post Teratas (4 cols) */}
+      {/* Row 4: Bento Grid Part 2 */}
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* 3. Kata Kunci Teratas (Bar Chart) */}
         <div className="lg:col-span-4 rounded-2xl border border-white/[0.07] bg-[#121218] p-5 flex flex-col justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-white">Kata Kunci Teratas</h2>
-            <p className="text-[11px] text-zinc-500">Kata kunci paling sering muncul.</p>
+            <h2 className="text-sm font-semibold text-white">Top Keywords</h2>
+            <p className="text-[11px] text-zinc-500">Most frequently mentioned keywords.</p>
           </div>
 
           <div className="mt-5 space-y-3.5">
@@ -442,13 +436,12 @@ export default function DashboardView({ onLogActivity }) {
           </div>
         </div>
 
-        {/* 4. Kata Kunci Populer (Word Cloud berwarna sentimen) */}
         <div className="lg:col-span-4 rounded-2xl border border-white/[0.07] bg-[#121218] p-5 flex flex-col justify-between">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-white">Kata Kunci Populer</h2>
+              <h2 className="text-sm font-semibold text-white">Popular Keywords</h2>
               <p className="text-[11px] text-zinc-500">
-                Ukuran = frekuensi · warna = sentimen.
+                Size = frequency · color = sentiment.
               </p>
             </div>
             <Sparkles className="h-4 w-4 text-[#7C5CFC] shrink-0" />
@@ -475,29 +468,28 @@ export default function DashboardView({ onLogActivity }) {
             <span className="font-mono-num text-zinc-300">
               {hoveredWord
                 ? `${hoveredWord.text}: ${hoveredWord.count}x (${SENTIMENT_STYLE[hoveredWord.sentiment].label})`
-                : 'Hover kata untuk detail'}
+                : 'Hover a keyword for details'}
             </span>
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#B4F056]" title="Positif" />
-              <span className="h-2 w-2 rounded-full bg-[#8B5CF6]" title="Netral" />
-              <span className="h-2 w-2 rounded-full bg-[#F43F5E]" title="Negatif" />
+              <span className="h-2 w-2 rounded-full bg-[#B4F056]" title="Positive" />
+              <span className="h-2 w-2 rounded-full bg-[#8B5CF6]" title="Neutral" />
+              <span className="h-2 w-2 rounded-full bg-[#F43F5E]" title="Negative" />
             </div>
           </div>
         </div>
 
-        {/* 5. Post Teratas */}
         <div className="lg:col-span-4 rounded-2xl border border-white/[0.07] bg-[#121218] p-5 flex flex-col justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-white">Post Teratas</h2>
+            <h2 className="text-sm font-semibold text-white">Top Posts</h2>
             <p className="text-[11px] text-zinc-500">
-              Interaksi tertinggi di {platform}.
+              Highest engagement on {platform}.
             </p>
           </div>
 
           <div className="mt-4 space-y-3 flex-1">
             {filteredPosts.length === 0 ? (
               <div className="py-10 text-center text-xs text-zinc-500">
-                Tidak ada post untuk topik tersebut di {platform}.
+                No posts found for this topic on {platform}.
               </div>
             ) : (
               filteredPosts.slice(0, 3).map((post) => {
@@ -538,7 +530,7 @@ export default function DashboardView({ onLogActivity }) {
                         target="_blank"
                         rel="noreferrer"
                         className="text-zinc-400 hover:text-white"
-                        aria-label="Buka post asli"
+                        aria-label="Open original post"
                       >
                         <ExternalLink className="h-3 w-3" />
                       </a>

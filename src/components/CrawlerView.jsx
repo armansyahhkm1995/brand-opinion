@@ -18,44 +18,44 @@ const INITIAL_CRAWLERS = [
     id: 'CRW-01',
     platform: 'Threads',
     account: '@bo_crawler_threads_01',
-    status: 'Aktif',
+    status: 'Active',
     sessionValid: true,
-    lastLogin: '02 Des 2026, 08:15',
-    note: 'Sesi terautentikasi · berjalan normal',
+    lastLogin: '02 Dec 2026, 08:15',
+    note: 'Authenticated session · running normally',
   },
   {
     id: 'CRW-02',
     platform: 'Instagram',
     account: '@bo_crawler_ig_01',
-    status: 'Perlu Login',
+    status: 'Login Required',
     sessionValid: false,
     lastLogin: '30 Nov 2026, 14:20',
-    note: 'Challenge terdeteksi · bantu login manual agar tidak dianggap bot',
+    note: 'Challenge detected · assist manual login to avoid bot detection',
   },
   {
     id: 'CRW-03',
     platform: 'X / Twitter',
     account: '@bo_crawler_x_01',
-    status: 'Aktif',
+    status: 'Active',
     sessionValid: true,
-    lastLogin: '01 Des 2026, 19:00',
-    note: 'Sesi terautentikasi · mode sample 2027',
+    lastLogin: '01 Dec 2026, 19:00',
+    note: 'Authenticated session · 2027 sample mode',
   },
   {
     id: 'CRW-04',
     platform: 'Threads',
     account: '@bo_crawler_threads_02',
-    status: 'Nonaktif',
+    status: 'Inactive',
     sessionValid: true,
     lastLogin: '29 Nov 2026, 10:00',
-    note: 'Dinonaktifkan sementara oleh Admin',
+    note: 'Temporarily deactivated by Admin',
   },
 ];
 
 const STATUS_STYLE = {
-  Aktif: 'bg-[#B4F056]/15 text-[#B4F056]',
-  'Perlu Login': 'bg-amber-500/15 text-amber-300',
-  Nonaktif: 'bg-rose-500/15 text-rose-400',
+  Active: 'bg-[#B4F056]/15 text-[#B4F056]',
+  'Login Required': 'bg-amber-500/15 text-amber-300',
+  Inactive: 'bg-rose-500/15 text-rose-400',
 };
 
 export default function CrawlerView({ onLogActivity }) {
@@ -91,10 +91,10 @@ export default function CrawlerView({ onLogActivity }) {
       id: `CRW-0${crawlers.length + 1}`,
       platform: 'Threads',
       account: '',
-      status: 'Perlu Login',
+      status: 'Login Required',
       sessionValid: false,
-      lastLogin: 'Belum login',
-      note: 'Akun baru · silakan bantu login terlebih dahulu',
+      lastLogin: 'Not logged in',
+      note: 'New account · please assist login first',
       isNew: true,
     });
   };
@@ -110,10 +110,10 @@ export default function CrawlerView({ onLogActivity }) {
     });
     setEditing(null);
     const msg = isNew
-      ? `Menambahkan crawler baru ${clean.id} (${clean.platform} · ${clean.account}).`
-      : `Memperbarui konfigurasi crawler ${clean.id} (${clean.account}).`;
+      ? `Added new crawler ${clean.id} (${clean.platform} · ${clean.account}).`
+      : `Updated crawler ${clean.id} (${clean.account}).`;
     showToast(msg);
-    onLogActivity?.(isNew ? 'Tambah' : 'Perbarui', isNew ? 'Tambah crawler' : 'Perbarui crawler', msg);
+    onLogActivity?.(isNew ? 'Add' : 'Update', isNew ? 'Add crawler' : 'Update crawler', msg);
   };
 
   const openLoginModal = (crawler) => {
@@ -130,23 +130,23 @@ export default function CrawlerView({ onLogActivity }) {
         c.id === loginTarget.id
           ? {
               ...c,
-              status: 'Aktif',
+              status: 'Active',
               sessionValid: true,
-              lastLogin: 'Baru saja',
-              note: 'Sesi login berhasil diperbarui · aman dari deteksi bot',
+              lastLogin: 'Just now',
+              note: 'Login session refreshed · safe from bot detection',
             }
           : c
       )
     );
-    const msg = `Berhasil membantu login sesi crawler ${loginTarget.id} (${loginTarget.platform} · ${loginTarget.account}).`;
+    const msg = `Assisted login for crawler ${loginTarget.id} (${loginTarget.platform} · ${loginTarget.account}).`;
     showToast(msg);
-    onLogActivity?.('Perbarui', 'Login sesi crawler', msg);
+    onLogActivity?.('Update', 'Crawler login session', msg);
     setLoginTarget(null);
   };
 
   const confirmDeactivate = () => {
     if (!deactivateTarget) return;
-    const nextStatus = deactivateTarget.status === 'Nonaktif' ? 'Aktif' : 'Nonaktif';
+    const nextStatus = deactivateTarget.status === 'Inactive' ? 'Active' : 'Inactive';
     setCrawlers((prev) =>
       prev.map((c) =>
         c.id === deactivateTarget.id
@@ -154,36 +154,35 @@ export default function CrawlerView({ onLogActivity }) {
               ...c,
               status: nextStatus,
               note:
-                nextStatus === 'Nonaktif'
-                  ? 'Dinonaktifkan oleh Admin'
-                  : 'Diaktifkan kembali oleh Admin',
+                nextStatus === 'Inactive'
+                  ? 'Deactivated by Admin'
+                  : 'Reactivated by Admin',
             }
           : c
       )
     );
-    const msg = `Crawler ${deactivateTarget.id} (${deactivateTarget.account}) diubah menjadi ${nextStatus}.`;
+    const msg = `Crawler ${deactivateTarget.id} (${deactivateTarget.account}) set to ${nextStatus}.`;
     showToast(msg);
-    onLogActivity?.('Nonaktifkan', 'Status crawler', msg);
+    onLogActivity?.('Deactivate', 'Crawler status', msg);
     setDeactivateTarget(null);
   };
 
   const confirmDelete = () => {
     if (!deleteTarget) return;
     setCrawlers((prev) => prev.filter((c) => c.id !== deleteTarget.id));
-    const msg = `Menghapus crawler ${deleteTarget.id} (${deleteTarget.account}).`;
+    const msg = `Deleted crawler ${deleteTarget.id} (${deleteTarget.account}).`;
     showToast(msg);
-    onLogActivity?.('Nonaktifkan', 'Hapus crawler', msg);
+    onLogActivity?.('Deactivate', 'Delete crawler', msg);
     setDeleteTarget(null);
   };
 
   return (
-    <div className="space-y-5">
-      {/* Header */}
+    <div className="space-y-5 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-white">Manajemen Crawler</h2>
+          <h2 className="text-base font-semibold text-white">Crawler Management</h2>
           <p className="text-xs text-zinc-400">
-            Kelola akun crawler Brand Opinion dan bantu proses login agar sesi tetap valid &amp; tidak dicurigai sebagai bot.
+            Manage Brand Opinion crawler accounts and assist login so sessions stay valid and avoid bot flags.
           </p>
         </div>
 
@@ -192,7 +191,7 @@ export default function CrawlerView({ onLogActivity }) {
           className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 transition cursor-pointer"
         >
           <Plus className="h-3.5 w-3.5" />
-          Tambah Crawler Baru
+          Add New Crawler
         </button>
       </div>
 
@@ -202,13 +201,12 @@ export default function CrawlerView({ onLogActivity }) {
             <CheckCircle2 className="h-4 w-4" />
             {toast}
           </span>
-          <button onClick={() => setToast(null)} className="cursor-pointer">
+          <button onClick={() => setToast(null)} aria-label="Close notification" className="cursor-pointer">
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
       )}
 
-      {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#121218] p-3">
         <div className="flex flex-wrap items-center gap-2.5 flex-1">
           <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#09090D] px-3 py-2 text-xs min-w-[220px] flex-1 max-w-sm">
@@ -216,33 +214,33 @@ export default function CrawlerView({ onLogActivity }) {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari ID atau akun crawler..."
+              placeholder="Search crawler ID or account..."
               className="w-full bg-transparent text-white outline-none placeholder:text-zinc-500"
             />
           </div>
 
           <select
-            aria-label="Filter platform crawler"
+            aria-label="Filter crawler platform"
             value={platformFilter}
             onChange={(e) => setPlatformFilter(e.target.value)}
             className="rounded-xl border border-white/10 bg-[#09090D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#7C5CFC] cursor-pointer"
           >
-            <option value="all">Semua platform</option>
+            <option value="all">All platforms</option>
             <option value="Threads">Threads</option>
             <option value="X / Twitter">X / Twitter</option>
             <option value="Instagram">Instagram</option>
           </select>
 
           <select
-            aria-label="Filter status crawler"
+            aria-label="Filter crawler status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             className="rounded-xl border border-white/10 bg-[#09090D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#7C5CFC] cursor-pointer"
           >
-            <option value="all">Semua status</option>
-            <option value="Aktif">Aktif</option>
-            <option value="Perlu Login">Perlu Login</option>
-            <option value="Nonaktif">Nonaktif</option>
+            <option value="all">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Login Required">Login Required</option>
+            <option value="Inactive">Inactive</option>
           </select>
         </div>
 
@@ -255,15 +253,14 @@ export default function CrawlerView({ onLogActivity }) {
           className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/20 cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" />
-          Bersihkan Filter
+          Clear Filters
         </button>
       </div>
 
-      {/* 2-Column Card Grid of Crawlers */}
       <div className="grid gap-4 md:grid-cols-2">
         {filtered.length === 0 ? (
           <div className="md:col-span-2 rounded-2xl border border-white/[0.07] bg-[#121218] p-10 text-center text-xs text-zinc-500">
-            Tidak ada crawler yang cocok dengan filter.
+            No crawlers match your filter.
           </div>
         ) : (
           filtered.map((c) => (
@@ -287,7 +284,7 @@ export default function CrawlerView({ onLogActivity }) {
 
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium shrink-0 ${
-                      STATUS_STYLE[c.status] || STATUS_STYLE.Nonaktif
+                      STATUS_STYLE[c.status] || STATUS_STYLE.Inactive
                     }`}
                   >
                     {c.status}
@@ -300,20 +297,19 @@ export default function CrawlerView({ onLogActivity }) {
                   {c.sessionValid ? (
                     <span className="inline-flex items-center gap-1 text-[#B4F056]">
                       <ShieldCheck className="h-3.5 w-3.5" />
-                      Sesi Login Valid
+                      Valid Login Session
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1 text-amber-300">
                       <AlertTriangle className="h-3.5 w-3.5" />
-                      Butuh Login Manual
+                      Needs Manual Login
                     </span>
                   )}
                   <span className="text-zinc-600">·</span>
-                  <span className="font-mono-num text-zinc-500">Login terakhir: {c.lastLogin}</span>
+                  <span className="font-mono-num text-zinc-500">Last login: {c.lastLogin}</span>
                 </div>
               </div>
 
-              {/* Footer Actions (including Bantu Login button!) */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
                 <button
                   onClick={() => openLoginModal(c)}
@@ -324,27 +320,30 @@ export default function CrawlerView({ onLogActivity }) {
                   }`}
                 >
                   <KeyRound className="h-3 w-3" />
-                  Bantu Login Crawler
+                  Assist Crawler Login
                 </button>
 
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setEditing({ ...c, isNew: false })}
-                    title="Perbarui Crawler"
+                    title="Update Crawler"
+                    aria-label="Update Crawler"
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#1A1A23] text-zinc-300 hover:border-[#7C5CFC] hover:text-white transition cursor-pointer"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => setDeactivateTarget(c)}
-                    title={c.status === 'Nonaktif' ? 'Aktifkan Crawler' : 'Nonaktifkan Crawler'}
+                    title={c.status === 'Inactive' ? 'Activate Crawler' : 'Deactivate Crawler'}
+                    aria-label={c.status === 'Inactive' ? 'Activate Crawler' : 'Deactivate Crawler'}
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#1A1A23] text-zinc-300 hover:border-amber-400/50 hover:text-amber-300 transition cursor-pointer"
                   >
                     <Power className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => setDeleteTarget(c)}
-                    title="Hapus Crawler"
+                    title="Delete Crawler"
+                    aria-label="Delete Crawler"
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#1A1A23] text-zinc-400 hover:border-rose-500/50 hover:text-rose-400 transition cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -356,7 +355,6 @@ export default function CrawlerView({ onLogActivity }) {
         )}
       </div>
 
-      {/* Modal 1: Bantu Login Akun Crawler (Figma Bottom-Right Screen) */}
       {loginTarget && (
         <div
           onClick={() => setLoginTarget(null)}
@@ -370,15 +368,16 @@ export default function CrawlerView({ onLogActivity }) {
             <div className="flex items-start justify-between border-b border-white/[0.07] pb-4">
               <div>
                 <h2 className="font-display text-base font-semibold text-white">
-                  Login Akun Crawler ({loginTarget.platform})
+                  Crawler Account Login ({loginTarget.platform})
                 </h2>
                 <p className="text-xs text-zinc-400 mt-0.5">
-                  Bantu crawler login agar sesi tersimpan dan tidak dicurigai sebagai bot.
+                  Assist crawler sign-in so the session cookie stays valid and avoids bot flags.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setLoginTarget(null)}
+                aria-label="Close modal"
                 className="rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -390,13 +389,13 @@ export default function CrawlerView({ onLogActivity }) {
                 {loginTarget.platform}
               </div>
               <div className="text-[11px] text-[#C4B5FD] mt-0.5">
-                Autentikasi Sesi Browser · {loginTarget.id}
+                Browser Session Auth · {loginTarget.id}
               </div>
             </div>
 
             <div className="space-y-3 text-xs">
               <div className="space-y-1.5">
-                <label className="font-medium text-zinc-300">Username / Email Akun</label>
+                <label className="font-medium text-zinc-300">Account Username / Email</label>
                 <input
                   required
                   value={loginUsername}
@@ -406,7 +405,7 @@ export default function CrawlerView({ onLogActivity }) {
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-medium text-zinc-300">Kata Sandi Akun</label>
+                <label className="font-medium text-zinc-300">Account Password</label>
                 <input
                   type="password"
                   required
@@ -424,20 +423,19 @@ export default function CrawlerView({ onLogActivity }) {
                 onClick={() => setLoginTarget(null)}
                 className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300 hover:bg-white/5 cursor-pointer"
               >
-                Batal
+                Cancel
               </button>
               <button
                 type="submit"
                 className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 cursor-pointer"
               >
-                Simpan Sesi Login
+                Save Login Session
               </button>
             </div>
           </form>
         </div>
       )}
 
-      {/* Modal 2: Tambah / Perbarui Crawler */}
       {editing && (
         <div
           onClick={() => setEditing(null)}
@@ -450,11 +448,12 @@ export default function CrawlerView({ onLogActivity }) {
           >
             <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
               <h2 className="font-display text-base font-semibold text-white">
-                {editing.isNew ? 'Tambah Crawler Baru' : `Perbarui Crawler ${editing.id}`}
+                {editing.isNew ? 'Add New Crawler' : `Update Crawler ${editing.id}`}
               </h2>
               <button
                 type="button"
                 onClick={() => setEditing(null)}
+                aria-label="Close modal"
                 className="rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -476,7 +475,7 @@ export default function CrawlerView({ onLogActivity }) {
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-medium text-zinc-300">Akun / Handle Crawler</label>
+                <label className="font-medium text-zinc-300">Crawler Account / Handle</label>
                 <input
                   required
                   value={editing.account}
@@ -491,17 +490,17 @@ export default function CrawlerView({ onLogActivity }) {
                 onClick={() =>
                   setEditing({
                     ...editing,
-                    status: editing.status === 'Aktif' ? 'Nonaktif' : 'Aktif',
+                    status: editing.status === 'Active' ? 'Inactive' : 'Active',
                   })
                 }
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#09090D] px-3.5 py-2 text-zinc-200 cursor-pointer"
               >
                 <span
                   className={`h-2.5 w-2.5 rounded-full ${
-                    editing.status === 'Aktif' ? 'bg-[#B4F056]' : 'bg-zinc-500'
+                    editing.status === 'Active' ? 'bg-[#B4F056]' : 'bg-zinc-500'
                   }`}
                 />
-                {editing.status === 'Aktif' ? 'Status Crawler: Aktif' : 'Status Crawler: Nonaktif'}
+                {editing.status === 'Active' ? 'Crawler Status: Active' : 'Crawler Status: Inactive'}
               </button>
             </div>
 
@@ -511,20 +510,19 @@ export default function CrawlerView({ onLogActivity }) {
                 onClick={() => setEditing(null)}
                 className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300 hover:bg-white/5 cursor-pointer"
               >
-                Batal
+                Cancel
               </button>
               <button
                 type="submit"
                 className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 cursor-pointer"
               >
-                Simpan Crawler
+                Save Crawler
               </button>
             </div>
           </form>
         </div>
       )}
 
-      {/* Modal 3: Nonaktifkan / Aktifkan Crawler */}
       {deactivateTarget && (
         <div
           onClick={() => setDeactivateTarget(null)}
@@ -536,18 +534,19 @@ export default function CrawlerView({ onLogActivity }) {
           >
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-semibold text-white">
-                {deactivateTarget.status === 'Nonaktif' ? 'Aktifkan Crawler' : 'Nonaktifkan Crawler'}
+                {deactivateTarget.status === 'Inactive' ? 'Activate Crawler' : 'Deactivate Crawler'}
               </h2>
               <button
                 onClick={() => setDeactivateTarget(null)}
+                aria-label="Close modal"
                 className="rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <p className="text-xs leading-relaxed text-zinc-300">
-              Apakah Anda yakin ingin{' '}
-              {deactivateTarget.status === 'Nonaktif' ? 'mengaktifkan' : 'menonaktifkan'} crawler{' '}
+              Are you sure you want to{' '}
+              {deactivateTarget.status === 'Inactive' ? 'activate' : 'deactivate'} crawler{' '}
               <strong>{deactivateTarget.id}</strong> ({deactivateTarget.account})?
             </p>
             <div className="flex justify-end gap-2 pt-2">
@@ -555,20 +554,19 @@ export default function CrawlerView({ onLogActivity }) {
                 onClick={() => setDeactivateTarget(null)}
                 className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300 hover:bg-white/5 cursor-pointer"
               >
-                Batal
+                Cancel
               </button>
               <button
                 onClick={confirmDeactivate}
                 className="rounded-full bg-amber-500 px-4 py-2 text-xs font-semibold text-[#09090D] hover:bg-amber-400 cursor-pointer"
               >
-                Konfirmasi
+                Confirm
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Modal 4: Hapus Crawler */}
       {deleteTarget && (
         <div
           onClick={() => setDeleteTarget(null)}
@@ -579,16 +577,17 @@ export default function CrawlerView({ onLogActivity }) {
             className="w-full max-w-md rounded-3xl border border-white/10 bg-[#121218] p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold text-white">Hapus Crawler</h2>
+              <h2 className="font-display text-base font-semibold text-white">Delete Crawler</h2>
               <button
                 onClick={() => setDeleteTarget(null)}
+                aria-label="Close modal"
                 className="rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <p className="text-xs leading-relaxed text-zinc-300">
-              Apakah Anda yakin ingin menghapus crawler <strong>{deleteTarget.id}</strong> (
+              Are you sure you want to delete crawler <strong>{deleteTarget.id}</strong> (
               {deleteTarget.account})?
             </p>
             <div className="flex justify-end gap-2 pt-2">
@@ -596,13 +595,13 @@ export default function CrawlerView({ onLogActivity }) {
                 onClick={() => setDeleteTarget(null)}
                 className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300 hover:bg-white/5 cursor-pointer"
               >
-                Batal
+                Cancel
               </button>
               <button
                 onClick={confirmDelete}
                 className="rounded-full bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 cursor-pointer"
               >
-                Hapus Crawler
+                Delete Crawler
               </button>
             </div>
           </div>

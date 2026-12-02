@@ -51,7 +51,7 @@ export default function UsersView({ onLogActivity }) {
       password: '',
       role: 'Analyst',
       status: 'Active',
-      access: 'Semua Topik',
+      access: 'All Topics',
       isNew: true,
     });
   };
@@ -67,12 +67,12 @@ export default function UsersView({ onLogActivity }) {
     });
     setEditingUser(null);
     const msg = isNew
-      ? `Menambahkan akun baru: ${clean.name} dengan peran ${clean.role}.`
-      : `Memperbarui data pengguna ${clean.name} (peran: ${clean.role}, status: ${clean.status}).`;
+      ? `Created new account: ${clean.name} with role ${clean.role}.`
+      : `Updated user ${clean.name} (role: ${clean.role}, status: ${clean.status}).`;
     showToast(msg);
     onLogActivity?.(
-      isNew ? 'Tambah' : 'Perbarui',
-      isNew ? 'Tambah pengguna' : 'Perbarui pengguna',
+      isNew ? 'Add' : 'Update',
+      isNew ? 'Add user' : 'Update user',
       msg
     );
   };
@@ -80,9 +80,9 @@ export default function UsersView({ onLogActivity }) {
   const confirmDelete = () => {
     if (!deletingUser) return;
     setUsers((prev) => prev.filter((u) => u.id !== deletingUser.id));
-    const msg = `Menghapus / menonaktifkan akses sistem untuk pengguna ${deletingUser.name}.`;
+    const msg = `Deactivated / removed system access for user ${deletingUser.name}.`;
     showToast(msg);
-    onLogActivity?.('Nonaktifkan', 'Nonaktifkan pengguna', msg);
+    onLogActivity?.('Deactivate', 'Deactivate user', msg);
     setDeletingUser(null);
   };
 
@@ -95,13 +95,12 @@ export default function UsersView({ onLogActivity }) {
       .toUpperCase();
 
   return (
-    <div className="space-y-5">
-      {/* Header */}
+    <div className="space-y-5 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-white">Manajemen Pengguna</h2>
+          <h2 className="text-base font-semibold text-white">User Management</h2>
           <p className="text-xs text-zinc-400">
-            Kelola akun pengguna, peran akses, dan pembatasan topik pantauan.
+            Manage user accounts, access roles, and topic-level permissions.
           </p>
         </div>
 
@@ -110,7 +109,7 @@ export default function UsersView({ onLogActivity }) {
           className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 transition cursor-pointer"
         >
           <UserPlus className="h-3.5 w-3.5" />
-          Tambah Pengguna Baru
+          Add New User
         </button>
       </div>
 
@@ -120,13 +119,12 @@ export default function UsersView({ onLogActivity }) {
             <CheckCircle2 className="h-4 w-4" />
             {toast}
           </span>
-          <button onClick={() => setToast(null)} className="cursor-pointer">
+          <button onClick={() => setToast(null)} aria-label="Close notification" className="cursor-pointer">
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
       )}
 
-      {/* Filter Bar (Search + Role + Status + Reset Filter) */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.07] bg-[#121218] p-3">
         <div className="flex flex-wrap items-center gap-2.5 flex-1">
           <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#09090D] px-3 py-2 text-xs min-w-[220px] flex-1 max-w-sm">
@@ -134,18 +132,18 @@ export default function UsersView({ onLogActivity }) {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari nama atau email pengguna..."
+              placeholder="Search user name or email..."
               className="w-full bg-transparent text-white outline-none placeholder:text-zinc-500"
             />
           </div>
 
           <select
-            aria-label="Filter peran"
+            aria-label="Filter role"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
             className="rounded-xl border border-white/10 bg-[#09090D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#7C5CFC] cursor-pointer"
           >
-            <option value="all">Semua peran</option>
+            <option value="all">All roles</option>
             <option value="Admin">Admin</option>
             <option value="Analyst">Analyst</option>
             <option value="Executive">Executive</option>
@@ -157,9 +155,9 @@ export default function UsersView({ onLogActivity }) {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="rounded-xl border border-white/10 bg-[#09090D] px-3 py-2 text-xs text-zinc-200 outline-none focus:border-[#7C5CFC] cursor-pointer"
           >
-            <option value="all">Semua status</option>
-            <option value="Active">Aktif</option>
-            <option value="Inactive">Nonaktif</option>
+            <option value="all">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
           </select>
         </div>
 
@@ -172,15 +170,14 @@ export default function UsersView({ onLogActivity }) {
           className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/20 cursor-pointer"
         >
           <RotateCcw className="h-3 w-3" />
-          Reset Filter
+          Reset Filters
         </button>
       </div>
 
-      {/* 2-Column Card Grid of Users */}
       <div className="grid gap-4 md:grid-cols-2">
         {filtered.length === 0 ? (
           <div className="md:col-span-2 rounded-2xl border border-white/[0.07] bg-[#121218] p-10 text-center text-xs text-zinc-500">
-            Tidak ada pengguna yang cocok dengan filter.
+            No users match your current filters.
           </div>
         ) : (
           filtered.map((user) => (
@@ -206,7 +203,7 @@ export default function UsersView({ onLogActivity }) {
                       : 'bg-zinc-800 text-zinc-400'
                   }`}
                 >
-                  {user.status === 'Active' ? 'Aktif' : 'Nonaktif'}
+                  {user.status}
                 </span>
               </div>
 
@@ -223,25 +220,27 @@ export default function UsersView({ onLogActivity }) {
                   <span className="text-[11px] text-zinc-400">· {user.access}</span>
                 </div>
 
-                {/* 3 Figma Actions: Detail, Edit, Delete */}
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setDetailUser(user)}
-                    title="Detail Pengguna"
+                    title="User Details"
+                    aria-label="User Details"
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#1A1A23] text-zinc-300 hover:border-white/25 hover:text-white transition cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => setEditingUser({ ...user, password: '', isNew: false })}
-                    title="Perbarui Pengguna"
+                    title="Update User"
+                    aria-label="Update User"
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#1A1A23] text-zinc-300 hover:border-[#7C5CFC] hover:text-white transition cursor-pointer"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => setDeletingUser(user)}
-                    title="Hapus Pengguna"
+                    title="Delete User"
+                    aria-label="Delete User"
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#1A1A23] text-zinc-400 hover:border-rose-500/50 hover:text-rose-400 transition cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -253,7 +252,6 @@ export default function UsersView({ onLogActivity }) {
         )}
       </div>
 
-      {/* Modal 1: Detail Pengguna */}
       {detailUser && (
         <div
           onClick={() => setDetailUser(null)}
@@ -264,9 +262,10 @@ export default function UsersView({ onLogActivity }) {
             className="w-full max-w-md rounded-3xl border border-white/10 bg-[#121218] p-6 space-y-5 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
-              <h2 className="font-display text-base font-semibold text-white">Detail Pengguna</h2>
+              <h2 className="font-display text-base font-semibold text-white">User Details</h2>
               <button
                 onClick={() => setDetailUser(null)}
+                aria-label="Close modal"
                 className="rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -275,27 +274,27 @@ export default function UsersView({ onLogActivity }) {
 
             <div className="space-y-3 text-xs">
               <div>
-                <div className="text-zinc-500">Nama Pengguna</div>
+                <div className="text-zinc-500">Full Name</div>
                 <div className="text-sm font-medium text-white mt-0.5">{detailUser.name}</div>
               </div>
               <div>
-                <div className="text-zinc-500">Email Pengguna</div>
+                <div className="text-zinc-500">Email Address</div>
                 <div className="text-zinc-200 mt-0.5">{detailUser.email}</div>
               </div>
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <div className="text-zinc-500">Peran</div>
+                  <div className="text-zinc-500">Role</div>
                   <div className="text-white font-medium mt-0.5">{detailUser.role}</div>
                 </div>
                 <div>
-                  <div className="text-zinc-500">Status Akun</div>
+                  <div className="text-zinc-500">Account Status</div>
                   <div className={`mt-0.5 font-medium ${detailUser.status === 'Active' ? 'text-[#B4F056]' : 'text-zinc-400'}`}>
-                    {detailUser.status === 'Active' ? 'Aktif' : 'Nonaktif'}
+                    {detailUser.status}
                   </div>
                 </div>
               </div>
               <div>
-                <div className="text-zinc-500">Akses Topik Pantauan</div>
+                <div className="text-zinc-500">Topic Access</div>
                 <div className="text-zinc-200 mt-0.5">{detailUser.access}</div>
               </div>
             </div>
@@ -309,20 +308,19 @@ export default function UsersView({ onLogActivity }) {
                 }}
                 className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 cursor-pointer"
               >
-                Perbarui Pengguna
+                Update User
               </button>
               <button
                 onClick={() => setDetailUser(null)}
                 className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300 hover:bg-white/5 cursor-pointer"
               >
-                Tutup
+                Close
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Modal 2: Tambah / Perbarui Pengguna */}
       {editingUser && (
         <div
           onClick={() => setEditingUser(null)}
@@ -336,15 +334,16 @@ export default function UsersView({ onLogActivity }) {
             <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
               <div>
                 <h2 className="font-display text-base font-semibold text-white">
-                  {editingUser.isNew ? 'Tambah Pengguna Baru' : 'Perbarui Pengguna'}
+                  {editingUser.isNew ? 'Add New User' : 'Update User'}
                 </h2>
                 <p className="text-xs text-zinc-400">
-                  Lengkapi data akun, peran, dan akses topik pantauan.
+                  Configure account details, role, and topic access permissions.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingUser(null)}
+                aria-label="Close modal"
                 className="rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
@@ -353,31 +352,31 @@ export default function UsersView({ onLogActivity }) {
 
             <div className="space-y-3.5 text-xs">
               <div className="space-y-1.5">
-                <label className="font-medium text-zinc-300">Nama Pengguna</label>
+                <label className="font-medium text-zinc-300">Full Name</label>
                 <input
                   required
                   value={editingUser.name}
                   onChange={(e) => setEditingUser({ ...editingUser, name: e.target.value })}
-                  placeholder="Nama lengkap..."
+                  placeholder="Full name..."
                   className="w-full rounded-xl border border-white/10 bg-[#09090D] px-3.5 py-2.5 text-white outline-none focus:border-[#7C5CFC]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-medium text-zinc-300">Email Pengguna</label>
+                <label className="font-medium text-zinc-300">Work Email</label>
                 <input
                   type="email"
                   required
                   value={editingUser.email}
                   onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })}
-                  placeholder="nama@perusahaan.com"
+                  placeholder="name@company.com"
                   className="w-full rounded-xl border border-white/10 bg-[#09090D] px-3.5 py-2.5 text-white outline-none focus:border-[#7C5CFC]"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label className="font-medium text-zinc-300">
-                  {editingUser.isNew ? 'Kata Sandi' : 'Kata Sandi Baru (opsional)'}
+                  {editingUser.isNew ? 'Password' : 'New Password (optional)'}
                 </label>
                 <input
                   type="password"
@@ -391,7 +390,7 @@ export default function UsersView({ onLogActivity }) {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <label className="font-medium text-zinc-300">Peran Pengguna</label>
+                  <label className="font-medium text-zinc-300">User Role</label>
                   <select
                     value={editingUser.role}
                     onChange={(e) => setEditingUser({ ...editingUser, role: e.target.value })}
@@ -404,16 +403,16 @@ export default function UsersView({ onLogActivity }) {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-medium text-zinc-300">Akses Topik Pantauan</label>
+                  <label className="font-medium text-zinc-300">Topic Access</label>
                   <select
                     value={editingUser.access}
                     onChange={(e) => setEditingUser({ ...editingUser, access: e.target.value })}
                     className="w-full rounded-xl border border-white/10 bg-[#09090D] px-3 py-2.5 text-white outline-none focus:border-[#7C5CFC]"
                   >
-                    <option value="Semua Topik">Semua Topik</option>
+                    <option value="All Topics">All Topics</option>
                     {INITIAL_ISSUES.map((iss) => (
-                      <option key={iss.id} value={`Khusus: ${iss.name}`}>
-                        Khusus: {iss.name}
+                      <option key={iss.id} value={`Only: ${iss.name}`}>
+                        Only: {iss.name}
                       </option>
                     ))}
                   </select>
@@ -435,7 +434,7 @@ export default function UsersView({ onLogActivity }) {
                     editingUser.status === 'Active' ? 'bg-[#B4F056]' : 'bg-zinc-500'
                   }`}
                 />
-                {editingUser.status === 'Active' ? 'Status Akun: Aktif' : 'Status Akun: Nonaktif'}
+                {editingUser.status === 'Active' ? 'Account Status: Active' : 'Account Status: Inactive'}
               </button>
             </div>
 
@@ -445,20 +444,19 @@ export default function UsersView({ onLogActivity }) {
                 onClick={() => setEditingUser(null)}
                 className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300 hover:bg-white/5 cursor-pointer"
               >
-                Batal
+                Cancel
               </button>
               <button
                 type="submit"
                 className="rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 cursor-pointer"
               >
-                Simpan Pengguna
+                Save User
               </button>
             </div>
           </form>
         </div>
       )}
 
-      {/* Modal 3: Hapus Pengguna */}
       {deletingUser && (
         <div
           onClick={() => setDeletingUser(null)}
@@ -469,16 +467,17 @@ export default function UsersView({ onLogActivity }) {
             className="w-full max-w-md rounded-3xl border border-white/10 bg-[#121218] p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold text-white">Hapus Pengguna</h2>
+              <h2 className="font-display text-base font-semibold text-white">Delete User</h2>
               <button
                 onClick={() => setDeletingUser(null)}
+                aria-label="Close modal"
                 className="rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <p className="text-xs leading-relaxed text-zinc-300">
-              Apakah Anda yakin ingin menghapus pengguna{' '}
+              Are you sure you want to delete user{' '}
               <strong>&quot;{deletingUser.name}&quot;</strong> ({deletingUser.email})?
             </p>
             <div className="flex justify-end gap-2 pt-2">
@@ -486,13 +485,13 @@ export default function UsersView({ onLogActivity }) {
                 onClick={() => setDeletingUser(null)}
                 className="rounded-full border border-white/10 px-4 py-2 text-xs text-zinc-300 hover:bg-white/5 cursor-pointer"
               >
-                Batal
+                Cancel
               </button>
               <button
                 onClick={confirmDelete}
                 className="rounded-full bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 cursor-pointer"
               >
-                Hapus Pengguna
+                Delete User
               </button>
             </div>
           </div>

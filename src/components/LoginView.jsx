@@ -25,7 +25,7 @@ export default function LoginView({ onLogin }) {
     );
 
     if (!matched) {
-      setError('Invalid email or password. Please use one of the demo credentials below.');
+      setError('Invalid email or password.');
       return;
     }
 
@@ -149,31 +149,9 @@ export default function LoginView({ onLogin }) {
             disabled={!humanVerified}
             className="flex w-full items-center justify-center gap-1.5 rounded-full bg-white py-2.5 text-xs font-semibold text-[#09090D] hover:bg-zinc-200 disabled:opacity-40 transition cursor-pointer"
           >
-            <span>Sign in to Workspace</span>
+            <span>Login</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
-
-          {/* Dummy Credentials Reference */}
-          <div className="rounded-xl border border-white/[0.06] bg-[#09090D] p-3 text-[11px] space-y-1.5">
-            <div className="font-medium text-zinc-400">Demo credentials (click to fill):</div>
-            <div className="grid gap-1 font-mono-num">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.role}
-                  type="button"
-                  onClick={() => {
-                    setEmail(acc.email);
-                    setPassword(acc.password);
-                    setError('');
-                  }}
-                  className="flex items-center justify-between rounded-lg px-2 py-1 text-left text-zinc-300 hover:bg-white/[0.05] cursor-pointer"
-                >
-                  <span className="text-[#C4B5FD] font-semibold">{acc.role}</span>
-                  <span>{acc.email} / {acc.password}</span>
-                </button>
-              ))}
-            </div>
-          </div>
         </form>
       </div>
     </div>

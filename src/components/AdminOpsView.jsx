@@ -9,10 +9,10 @@ export default function AdminOpsView({ auditLogs, onLogActivity }) {
   const [subTab, setSubTab] = useState('data-status');
 
   const TABS = [
-    { id: 'data-status', label: 'Status Penarikan Data', icon: RefreshCw },
-    { id: 'users', label: 'Manajemen Pengguna', icon: Users },
-    { id: 'audit', label: 'Aktivitas & Audit Log', icon: Shield },
-    { id: 'crawlers', label: 'Manajemen Crawler', icon: Bot },
+    { id: 'data-status', label: 'Data Crawl Status', icon: RefreshCw },
+    { id: 'users', label: 'User Management', icon: Users },
+    { id: 'audit', label: 'Activity & Audit Log', icon: Shield },
+    { id: 'crawlers', label: 'Crawler Management', icon: Bot },
   ];
 
   return (
