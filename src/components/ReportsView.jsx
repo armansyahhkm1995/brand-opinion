@@ -9,7 +9,7 @@ const REPORT_TYPES = [
   { id: 'influencers', label: 'Akun Berpengaruh (2027 Preview)', desc: 'Peringkat akun berdasarkan interaksi dan jangkauan.' },
 ];
 
-export default function ReportsView({ role }) {
+export default function ReportsView({ role, onLogActivity }) {
   const [reportType, setReportType] = useState('issue-summary');
   const [selectedIssue, setSelectedIssue] = useState('all');
   const [period, setPeriod] = useState('7d');
@@ -20,6 +20,8 @@ export default function ReportsView({ role }) {
 
   const handleExport = () => {
     setExported(true);
+    const label = REPORT_TYPES.find((r) => r.id === reportType)?.label;
+    onLogActivity?.('Unduh', 'Unduh laporan', `Mengunduh laporan ${label} (${isExecutive ? 'PDF' : format}).`);
     setTimeout(() => setExported(false), 3000);
   };
 

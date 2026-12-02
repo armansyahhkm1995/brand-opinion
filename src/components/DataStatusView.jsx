@@ -85,7 +85,7 @@ const SENTIMENT_BADGE = {
   negative: { dot: 'bg-[#F43F5E]', label: 'Negatif' },
 };
 
-export default function DataStatusView() {
+export default function DataStatusView({ onLogActivity }) {
   const [items, setItems] = useState(INITIAL_CRAWL_TOPICS);
   const [search, setSearch] = useState('');
   const [platformFilter, setPlatformFilter] = useState('all');
@@ -148,7 +148,9 @@ export default function DataStatusView() {
           duration: '36s',
         }));
       }
-      showToast(`Penarikan data "${target.topic}" (${target.platform}) selesai: +28 post baru.`);
+      const msg = `Penarikan data "${target.topic}" (${target.platform}) selesai: +28 post baru.`;
+      showToast(msg);
+      onLogActivity?.('Perbarui', 'Tarik data manual', msg);
     }, 900);
   };
 
@@ -173,7 +175,9 @@ export default function DataStatusView() {
           : i
       )
     );
-    showToast(`Penarikan data "${stopTarget.topic}" dihentikan.`);
+    const msg = `Penarikan data "${stopTarget.topic}" dihentikan.`;
+    showToast(msg);
+    onLogActivity?.('Nonaktifkan', 'Hentikan penarikan', msg);
     setStopTarget(null);
   };
 

@@ -20,7 +20,7 @@ const SENTIMENT_BADGE = {
   negative: { dot: 'bg-[#F43F5E]', text: 'text-rose-400', label: 'Negatif' },
 };
 
-export default function ResultsView({ role }) {
+export default function ResultsView({ role, onLogActivity }) {
   const [posts, setPosts] = useState(INITIAL_SIGNALS);
   const [topicSearch, setTopicSearch] = useState('');
   const [keywordSearch, setKeywordSearch] = useState('');
@@ -97,9 +97,9 @@ export default function ResultsView({ role }) {
           : p
       )
     );
-    showToast(
-      `Sentimen unggahan ${detailPost.author} diubah menjadi ${SENTIMENT_BADGE[draftSentiment].label}.`
-    );
+    const msg = `Sentimen unggahan ${detailPost.author} diubah menjadi ${SENTIMENT_BADGE[draftSentiment].label}.`;
+    showToast(msg);
+    onLogActivity?.('Perbarui', 'Perbarui sentimen', msg);
     setDetailPost(null);
   };
 
@@ -116,9 +116,9 @@ export default function ResultsView({ role }) {
     );
     setBulkModal(null);
     setSelectedIds([]);
-    showToast(
-      `Sentimen ${count} unggahan berhasil diubah secara massal menjadi ${SENTIMENT_BADGE[targetSentiment].label}.`
-    );
+    const msg = `Sentimen ${count} unggahan berhasil diubah secara massal menjadi ${SENTIMENT_BADGE[targetSentiment].label}.`;
+    showToast(msg);
+    onLogActivity?.('Perbarui', 'Perbarui sentimen massal', msg);
   };
 
   const selectedPostsList = posts.filter((p) => selectedIds.includes(p.id));

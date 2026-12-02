@@ -18,7 +18,7 @@ const ROLE_STYLE = {
   Executive: 'border-white/15 bg-[#1A1A23] text-zinc-200',
 };
 
-export default function UsersView() {
+export default function UsersView({ onLogActivity }) {
   const [users, setUsers] = useState(INITIAL_USERS);
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
@@ -66,17 +66,23 @@ export default function UsersView() {
       return [clean, ...prev];
     });
     setEditingUser(null);
-    showToast(
-      isNew
-        ? `Pengguna "${clean.name}" berhasil ditambahkan.`
-        : `Data pengguna "${clean.name}" berhasil diperbarui.`
+    const msg = isNew
+      ? `Menambahkan akun baru: ${clean.name} dengan peran ${clean.role}.`
+      : `Memperbarui data pengguna ${clean.name} (peran: ${clean.role}, status: ${clean.status}).`;
+    showToast(msg);
+    onLogActivity?.(
+      isNew ? 'Tambah' : 'Perbarui',
+      isNew ? 'Tambah pengguna' : 'Perbarui pengguna',
+      msg
     );
   };
 
   const confirmDelete = () => {
     if (!deletingUser) return;
     setUsers((prev) => prev.filter((u) => u.id !== deletingUser.id));
-    showToast(`Pengguna "${deletingUser.name}" berhasil dihapus.`);
+    const msg = `Menghapus / menonaktifkan akses sistem untuk pengguna ${deletingUser.name}.`;
+    showToast(msg);
+    onLogActivity?.('Nonaktifkan', 'Nonaktifkan pengguna', msg);
     setDeletingUser(null);
   };
 

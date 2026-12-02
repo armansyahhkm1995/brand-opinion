@@ -31,7 +31,7 @@ const SENTIMENT_STYLE = {
   negative: { dot: 'bg-[#F43F5E]', text: 'text-rose-400', label: 'Negatif' },
 };
 
-export default function DashboardView() {
+export default function DashboardView({ onLogActivity }) {
   const [platform, setPlatform] = useState('Threads');
   const [topicQuery, setTopicQuery] = useState('');
   const [dateRange, setDateRange] = useState('7d');
@@ -85,6 +85,7 @@ export default function DashboardView() {
     URL.revokeObjectURL(url);
 
     setExportToast(`Laporan ${scopeLabel} berhasil diunduh.`);
+    onLogActivity?.('Unduh', 'Unduh laporan', `Mengunduh laporan ${scopeLabel} dari Dashboard.`);
     setTimeout(() => setExportToast(null), 3500);
   };
 

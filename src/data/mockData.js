@@ -351,10 +351,51 @@ export const CRAWL_LOGS = [
 ];
 
 export const AUDIT_LOGS = [
-  { id: 'al-1', time: '02 Des 2026, 16:12', user: 'Arman', role: 'Admin', action: 'Koreksi Sentimen', target: 'Post @dimas.pratama', detail: 'Neutral → Negative (sarkasme)' },
-  { id: 'al-2', time: '02 Des 2026, 15:50', user: 'Nadia S.', role: 'Analyst', action: 'Export Laporan', target: 'Ringkasan Isu QRIS (PDF)', detail: 'Periode 26 Nov – 02 Des 2026' },
-  { id: 'al-3', time: '02 Des 2026, 14:20', user: 'Arman', role: 'Admin', action: 'Crawl Manual', target: 'Threads · QRIS Timeout', detail: 'Berhasil menarik 142 post baru' },
-  { id: 'al-4', time: '02 Des 2026, 11:05', user: 'Arman', role: 'Admin', action: 'Ubah Akses Isu', target: 'Budi Pratama (Executive)', detail: 'Dibatasi ke 2 isu prioritas' },
+  {
+    id: 'al-1',
+    time: '02 Des 2026, 16:12',
+    user: 'Nadia Safira',
+    role: 'Analyst',
+    category: 'Perbarui',
+    actionLabel: 'Perbarui topik',
+    detail: 'Mengubah label sentimen dari Netral menjadi Negatif pada tanggapan @dimas.pratama (Topik: QRIS Timeout).',
+  },
+  {
+    id: 'al-2',
+    time: '02 Des 2026, 15:50',
+    user: 'Budi Pratama',
+    role: 'Executive',
+    category: 'Unduh',
+    actionLabel: 'Unduh laporan',
+    detail: 'Mengunduh Ringkasan Isu QRIS Timeout dalam format PDF (Periode: 26 Nov – 02 Des 2026).',
+  },
+  {
+    id: 'al-3',
+    time: '02 Des 2026, 14:20',
+    user: 'Arman Hakim',
+    role: 'Admin',
+    category: 'Tambah',
+    actionLabel: 'Tambah pengguna',
+    detail: 'Menambahkan akun baru: Nadia Safira dengan peran Analyst.',
+  },
+  {
+    id: 'al-4',
+    time: '01 Des 2026, 11:05',
+    user: 'Arman Hakim',
+    role: 'Admin',
+    category: 'Perbarui',
+    actionLabel: 'Perbarui izin topik',
+    detail: 'Memperbarui hak akses topik pengguna Budi Pratama menjadi [QRIS Timeout, Cashback 50%].',
+  },
+  {
+    id: 'al-5',
+    time: '01 Des 2026, 09:40',
+    user: 'Arman Hakim',
+    role: 'Admin',
+    category: 'Nonaktifkan',
+    actionLabel: 'Nonaktifkan pengguna',
+    detail: 'Menonaktifkan akses sistem untuk pengguna Raka Wijaya.',
+  },
 ];
 
 export const INITIAL_USERS = [

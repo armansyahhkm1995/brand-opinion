@@ -87,7 +87,7 @@ function KeywordInputGroup({ label, hint, tags, onAdd, onRemove, tone = 'violet'
   );
 }
 
-export default function TopicsView({ role }) {
+export default function TopicsView({ role, onLogActivity }) {
   const [issues, setIssues] = useState(INITIAL_ISSUES);
   const [platformTab, setPlatformTab] = useState('Semua');
   const [search, setSearch] = useState('');
@@ -151,13 +151,17 @@ export default function TopicsView({ role }) {
       return [cleanTopic, ...prev];
     });
     setEditing(null);
-    showToast(isNew ? `Topik "${cleanTopic.name}" berhasil ditambahkan.` : `Topik "${cleanTopic.name}" berhasil diperbarui.`);
+    const msg = isNew ? `Topik "${cleanTopic.name}" berhasil ditambahkan.` : `Topik "${cleanTopic.name}" berhasil diperbarui.`;
+    showToast(msg);
+    onLogActivity?.(isNew ? 'Tambah' : 'Perbarui', isNew ? 'Tambah topik' : 'Perbarui topik', msg);
   };
 
   const confirmDelete = () => {
     if (!deletingTopic) return;
     setIssues((prev) => prev.filter((i) => i.id !== deletingTopic.id));
-    showToast(`Topik "${deletingTopic.name}" berhasil dihapus.`);
+    const msg = `Topik "${deletingTopic.name}" berhasil dihapus.`;
+    showToast(msg);
+    onLogActivity?.('Nonaktifkan', 'Hapus topik', msg);
     setDeletingTopic(null);
   };
 
